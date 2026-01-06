@@ -1,0 +1,613 @@
+@import "tailwindcss";
+
+/* ============================================================
+   BASE
+============================================================ */
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  color: var(--ink);
+  background:
+    radial-gradient(900px 520px at 12% 10%, var(--p1), transparent 62%),
+    radial-gradient(900px 520px at 88% 18%, var(--p2), transparent 60%),
+    radial-gradient(900px 620px at 52% 112%, var(--p3), transparent 62%),
+    radial-gradient(700px 420px at 78% 92%, var(--p4), transparent 60%),
+    var(--bg);
+}
+
+
+/* ============================================================
+   THEME VARIABLES
+============================================================ */
+
+:root {
+  --ink: #0f0f14;
+  --inkSoft: rgba(0, 0, 0, .55);
+  --sticker: rgba(255, 255, 255, .72);
+
+  /* Base mood */
+  --bg: #f1f0ff;
+  --bg2: #edf8f2;
+  --bg3: #fff0f6;
+
+  /* Pastels */
+  --p1: rgba(160, 200, 255, .95); /* sky */
+  --p2: rgba(165, 242, 214, .92); /* mint */
+  --p3: rgba(255, 185, 210, .88); /* blush */
+  --p4: rgba(255, 220, 165, .78); /* peach */
+
+  /* Surfaces */
+  --card: rgba(250, 248, 255, .58);
+  --stroke: rgba(18, 18, 22, .12);
+  --shadow: 0 22px 70px rgba(16, 18, 30, 0.16);
+}
+
+.container-page {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* SCROLLER ORIZZONTALE */
+.hscroll {
+  height: calc(100vh - 64px);
+  margin-top: 64px;
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.hscroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* PANNELLO */
+.panel {
+  flex: 0 0 100vw;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+/* CARD kawaii */
+.k-card {
+  border: 1px solid var(--stroke);
+  background: var(--card);
+  backdrop-filter: blur(14px);
+  border-radius: 26px;
+  box-shadow: var(--shadow);
+  height: 500px;
+}
+
+.k-card-v2 {
+  border: 1px solid var(--stroke);
+  background: var(--card);
+  backdrop-filter: blur(14px);
+  border-radius: 26px;
+  box-shadow: var(--shadow);
+}
+
+/* “Sticker badge” */
+.k-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--stroke);
+  background: rgba(255, 255, 255, .65);
+  backdrop-filter: blur(12px);
+  font-size: 12px;
+  color: rgba(0, 0, 0, .65);
+}
+
+/* Mini bottoni */
+.k-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--stroke);
+  background: rgba(255, 255, 255, .75);
+  backdrop-filter: blur(12px);
+  font-weight: 700;
+  transition: transform .15s ease, background .15s ease;
+  cursor: pointer;
+}
+
+.k-btn:hover {
+  background: rgba(255, 255, 255, .92);
+}
+
+.k-btn:active {
+  transform: scale(.99);
+}
+
+.k-btn.soft {
+  background: rgba(0, 0, 0, .05);
+}
+
+.k-btn.soft:hover {
+  background: rgba(0, 0, 0, .08);
+}
+
+/* DECOR: pattern zampette (molto leggero) */
+.paw-field {
+  position: relative;
+  isolation: isolate;
+}
+
+.paw-field::before {
+  content: "";
+  position: absolute;
+  inset: -20px;
+  z-index: -1;
+  opacity: 0.22;
+  background-image:
+    radial-gradient(circle at 30% 30%, rgba(0, 0, 0, .09) 0 2px, transparent 3px),
+    radial-gradient(circle at 40% 25%, rgba(0, 0, 0, .09) 0 2px, transparent 3px),
+    radial-gradient(circle at 50% 30%, rgba(0, 0, 0, .09) 0 2px, transparent 3px),
+    radial-gradient(circle at 40% 40%, rgba(0, 0, 0, .09) 0 5px, transparent 6px);
+  background-size: 120px 120px;
+  background-position: 0 0;
+  transform: rotate(-8deg);
+  filter: blur(0.2px);
+}
+
+/* DECOR: bolle */
+.bubbles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bubble {
+  position: absolute;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .75);
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, .55), rgba(255, 255, 255, .12));
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .06);
+  filter: saturate(1.1);
+  animation: floaty 10s ease-in-out infinite;
+}
+
+@keyframes floaty {
+
+  0%,
+  100% {
+    transform: translateY(0) translateX(0);
+  }
+
+  50% {
+    transform: translateY(-14px) translateX(8px);
+  }
+}
+
+/* DECOR: sticker icone (ossicino/fiocco) */
+.sticker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 16px;
+  border: 1px solid var(--stroke);
+  background: rgba(255, 255, 255, .70);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .08);
+}
+
+
+/* sticker base */
+.sticker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+  border-radius: 16px;
+
+  border: 1px solid var(--stroke);
+  background: var(--sticker);
+  backdrop-filter: blur(14px);
+
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .08);
+}
+
+
+
+/* soft icon tint (lucide) */
+.lucide-soft {
+  color: rgba(0, 0, 0, .58);
+}
+
+/* floating decor container */
+.decor-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.decor-float {
+  position: absolute;
+  opacity: .65;
+  filter: blur(.1px);
+  animation: floaty 10s ease-in-out infinite;
+}
+
+@keyframes floaty {
+
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  50% {
+    transform: translate(10px, -12px) rotate(2deg);
+  }
+}
+
+/* ===== SleepingPetsBox (codepen-like) ===== */
+
+
+.pet-box,
+.k-card {
+  overflow: hidden
+}
+
+.pet-box .anim {
+  position: absolute;
+  display: block;
+  width: 100%;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  z-index: 2;
+  pointer-events: none;
+  /* IMPORTANT: così non blocca click sui bottoni */
+}
+
+.pet-box .anim .light__click-area {
+  pointer-events: all;
+  /* ma questa sì, per cliccare */
+}
+
+.pet-box #dog .snooze-letters {
+  transform: translate(-25px, 10px);
+}
+
+/* hidden class */
+.pet-box #cat.hidden,
+.pet-box #dog.hidden {
+  display: none;
+}
+
+/* swish animation */
+.pet-box #cat .swish,
+.pet-box #dog .swish {
+  transform-origin: top center;
+  transform-box: fill-box;
+  animation: swish 1750ms ease-in-out alternate infinite;
+}
+
+/* light states */
+.pet-box .light__beam {
+  display: none;
+}
+
+.pet-box .light__click-area {
+  opacity: 0;
+  cursor: pointer;
+}
+
+.pet-box .light__pulse {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: pulse 1000ms infinite;
+}
+
+.pet-box .light__shade {
+  fill: #8f502a;
+}
+
+.pet-box .light__switch {
+  cursor: pointer;
+  transform-origin: top center;
+  transform-box: fill-box;
+  animation: shake 400ms ease-in-out alternate infinite;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+
+.pet-box .light__switch:active {
+  animation-play-state: paused;
+}
+
+.pet-box .light__switch:active g {
+  transform: translateY(10px);
+}
+
+.pet-box #light.light--on .light__beam {
+  display: block;
+}
+
+.pet-box #light.light--on .light__shade {
+  fill: #f07f3c;
+}
+
+.pet-box #light.light--on .light__switch {
+  animation: shake-higher 400ms ease-in-out alternate infinite;
+}
+
+.pet-box #light.light--on .light__switch:active {
+  animation-play-state: paused;
+}
+
+.pet-box #light.light--on .light__switch:active g {
+  transform: translateY(10px);
+}
+
+/* snooze */
+.pet-box .snooze {
+  opacity: 0;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+.pet-box .snooze--1 {
+  animation: float-away--1 3000ms ease-out infinite;
+}
+
+.pet-box .snooze--2 {
+  animation: float-away--2 2500ms ease-out 500ms infinite;
+}
+
+.pet-box .snooze--3 {
+  animation: float-away--3 2700ms ease-out 800ms infinite;
+}
+
+/* keyframes */
+@keyframes float-away--1 {
+  0% {
+    transform: translate(10px, 0px) scale(0);
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 0;
+  }
+
+  100% {
+    transform: translate(30px, -80px) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes float-away--2 {
+  0% {
+    transform: translate(10px, 0px) scale(0);
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 0;
+  }
+
+  100% {
+    transform: translate(10px, -60px) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes float-away--3 {
+  0% {
+    transform: translate(10px, 0px) scale(0);
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 0;
+  }
+
+  100% {
+    transform: translate(50px, -70px) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+@keyframes shake-higher {
+  0% {
+    transform: rotate(-3deg) translateY(-7px);
+  }
+
+  50% {
+    transform: rotate(0deg) translateY(-7px);
+  }
+
+  100% {
+    transform: rotate(3deg) translateY(-7px);
+  }
+}
+
+@keyframes shake {
+  0% {
+    transform: rotate(3deg);
+  }
+
+  50% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(-3deg);
+  }
+}
+
+@keyframes swish {
+  0% {
+    transform: rotate(7deg);
+  }
+
+  100% {
+    transform: rotate(-5deg);
+  }
+}
+
+
+
+/* --------- SVG mapping --------- */
+
+/* OUTLINES / INK (29,36,70 e 33,44,86) */
+.anim [style*="fill:rgb(29,36,70)"],
+.anim [fill="rgb(29,36,70)"],
+.anim [style*="fill:rgb(33,44,86)"],
+.anim [fill="rgb(33,44,86)"] {
+  fill: var(--ink) !important;
+}
+
+/* “wood / warm neutral” (178,144,108) -> peach (p4) un po’ più piena */
+.anim [style*="fill:rgb(178,144,108)"],
+.anim [fill="rgb(178,144,108)"] {
+  fill: color-mix(in srgb, var(--p4) 85%, var(--ink) 0%) !important;
+}
+
+/* “peach skin” (245,165,129) -> p4 più sat */
+.anim [style*="fill:rgb(245,165,129)"],
+.anim [fill="rgb(245,165,129)"] {
+  fill: color-mix(in srgb, var(--p4) 92%, #fff 8%) !important;
+}
+
+/* ARANCIONE (240,127,60) -> blush/peach (scegli mood)
+   Qui lo faccio diventare un peach “candito” */
+.anim [style*="fill:rgb(240,127,60)"],
+.anim [fill="rgb(240,127,60)"] {
+  fill: color-mix(in srgb, var(--p4) 70%, var(--p3) 30%) !important;
+}
+
+/* BLU BASE (69,105,157) -> sky (p1) */
+.anim [style*="fill:rgb(69,105,157)"],
+.anim [fill="rgb(69,105,157)"] {
+  fill: var(--p1) !important;
+}
+
+/* BLU LIGHT (88,131,195) -> sky + white */
+.anim [style*="fill:rgb(88,131,195)"],
+.anim [fill="rgb(88,131,195)"] {
+  fill: color-mix(in srgb, var(--p1) 70%, #fff 30%) !important;
+}
+
+/* GIALLO (255,228,122) -> peach chiaro */
+.anim [style*="fill:rgb(255,228,122)"],
+.anim [fill="rgb(255,228,122)"] {
+  fill: color-mix(in srgb, var(--p4) 75%, #fff 25%) !important;
+}
+
+/* pulse grey (79,79,79) -> ink soft */
+.anim [style*="fill:rgb(79,79,79)"],
+.anim [fill="rgb(79,79,79)"] {
+  fill: color-mix(in srgb, var(--ink) 35%, transparent) !important;
+}
+
+/* studio animations */
+.fade-in {
+  animation: fadeInUp 600ms ease both;
+}
+
+@keyframes fadeInUp {
+  from { opacity:0; transform: translateY(12px); }
+  to { opacity:1; transform: translateY(0); }
+}
+
+.studio-card {
+  transform: translateY(16px) scale(.96);
+  opacity: 0;
+  animation: studioIn 520ms cubic-bezier(.2,.9,.2,1) both;
+}
+
+.studio-card.in {
+  opacity: 1;
+}
+
+@keyframes studioIn {
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.studio-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 28px 80px rgba(16,18,30,.18);
+}
+
+/* kawaii icon pill */
+.studio-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--stroke);
+  background: rgba(255,255,255,.6);
+  backdrop-filter: blur(12px);
+}
+
+/* pastel glow */
+.tone-sky::before,
+.tone-mint::before,
+.tone-blush::before,
+.tone-peach::before{
+  content:"";
+  position:absolute;
+  inset:-1px;
+  border-radius:26px;
+  opacity:.6;
+  pointer-events:none;
+}
+
+.tone-sky::before{ background: radial-gradient(400px 200px at 0% 0%, var(--p1), transparent 60%); }
+.tone-mint::before{ background: radial-gradient(400px 200px at 0% 0%, var(--p2), transparent 60%); }
+.tone-blush::before{ background: radial-gradient(400px 200px at 0% 0%, var(--p3), transparent 60%); }
+.tone-peach::before{ background: radial-gradient(400px 200px at 0% 0%, var(--p4), transparent 60%); }
+
+/* micro meter */
+.studio-meter {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+  opacity: .5;
+}
+.studio-meter span {
+  flex:1;
+  height:6px;
+  border-radius:999px;
+  border:1px solid var(--stroke);
+  background: rgba(255,255,255,.4);
+}
